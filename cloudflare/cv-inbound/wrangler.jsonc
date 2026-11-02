@@ -1,0 +1,12 @@
+{
+  // CVs forwarded to <token>@cv.rabotka.work. Email Routing sends every mail of
+  // that subdomain here (catch-all); the root domain's own mail is untouched.
+  "name": "rabotka-cv-inbound",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "BACKEND_URL": "https://api.rabotka.work"
+  }
+  // Secret, set with `wrangler secret put INBOUND_SECRET`: the same value as
+  // INBOUND_MAIL_SECRET in the production backend's Vault secret.
+}
