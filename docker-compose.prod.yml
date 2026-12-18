@@ -127,6 +127,10 @@ services:
   #
   # If it ever has to be published again, it needs the api key AND a basicauth
   # middleware, the way traefik and prometheus are protected below.
+  #
+  # typesense has NO router either, for the same reasons: the backend reaches
+  # it at http://typesense:8108 over the internal network, and nothing else
+  # needs to.
 
   # portainer sits behind basicauth — not for the credentials, Portainer has
   # its own login — but so nothing can see that login page.

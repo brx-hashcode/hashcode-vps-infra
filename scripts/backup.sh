@@ -58,6 +58,9 @@ tar czf "${BACKUP_DIR}/vault_${TIMESTAMP}.tar.gz" -C "${REPO_DIR}/data" vault
 log "Backing up Qdrant..."
 tar czf "${BACKUP_DIR}/qdrant_${TIMESTAMP}.tar.gz" -C "${REPO_DIR}/data" qdrant
 
+# Typesense (data/typesense) is deliberately not backed up: the backend's
+# sweep rebuilds it from Postgres.
+
 # 5. Upload to R2 via rclone
 log "Uploading to R2..."
 rclone copy "$BACKUP_DIR" "r2:${BUCKET}/${TIMESTAMP}/" --s3-no-check-bucket

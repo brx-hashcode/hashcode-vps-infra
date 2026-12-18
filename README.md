@@ -11,6 +11,7 @@ Shared deployment infrastructure for the brx-hashcode organization, managed with
 | Postgres   | postgres:17            | internal only (direct: port 5432)       |
 | Redis      | redis:7                | internal only                           |
 | Qdrant     | qdrant/qdrant          | `qdrant.hashcode.digital`               |
+| Typesense  | typesense/typesense    | internal only (`typesense:8108`)        |
 | Portainer  | portainer/portainer-ce | `portainer.hashcode.digital`            |
 | Vault      | hashicorp/vault        | `vault.hashcode.digital`               |
 
