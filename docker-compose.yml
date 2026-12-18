@@ -107,6 +107,26 @@ services:
     networks:
       - internal
 
+  # Search engine for Rabotka's « Trouver des profils » (rabotka-backend
+  # worker-search module): typo-tolerant, ranked, synonyms, hybrid with the
+  # backend's own e5 vectors. Same two locks as Qdrant: an API key (the one
+  # the backend reads from Vault as TYPESENSE_API_KEY) and no router.
+  #
+  # Behind the `search` profile: the deploy turns it on only once
+  # TYPESENSE_API_KEY is set, since Typesense refuses to start without a key.
+  # Everything in it is rebuilt from Postgres by the backend's sweep, so it is
+  # not backed up.
+  typesense:
+    image: typesense/typesense:30.2
+    container_name: typesense
+    restart: always
+    profiles: ["search"]
+    command: "--data-dir /data --api-key=${TYPESENSE_API_KEY:-}"
+    volumes:
+      - ./data/typesense:/data
+    networks:
+      - internal
+
 
   portainer:
     # Business Edition, not Community — and that is not a typo.
